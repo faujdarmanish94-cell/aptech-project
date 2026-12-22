@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura Tree Animation</title>
+    <link rel="stylesheet" href="style.css">
+    
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(
+        circle at center,
+        #321044,
+        #10091e,
+        #050510
+    );
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.scene {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+h1 {
+    color: #ff8de1;
+    font-size: 40px;
+    text-shadow: 0 0 20px #ff00c8;
+    z-index: 2;
+}
+
+p {
+    color: #ffd3f5;
+    margin-top: 10px;
+    z-index: 2;
+}
+
+.tree {
+    position: absolute;
+    width: 500px;
+    height: 600px;
+    bottom: 0;
+    overflow: visible;
+}
+
+.trunk {
+    fill: none;
+    stroke: #572c36;
+    stroke-width: 17;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1500;
+    stroke-dashoffset: 1500;
+
+    animation: grow 5s ease forwards;
+}
+
+.flowers {
+    fill: #ff76d8;
+    filter: drop-shadow(0 0 12px #ff00c8);
+
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bloom 2s ease 4s forwards;
+}
+
+.flowers circle {
+    animation: flowerGlow 3s infinite alternate;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 10px;
+    background: #ff69d4;
+    box-shadow: 0 0 25px #ff00c8;
+}
+
+@keyframes grow {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes bloom {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes flowerGlow {
+    from {
+        filter: brightness(0.8);
+    }
+
+    to {
+        filter: brightness(1.5);
+    }
+}
+
+/* Falling Petals */
+
+.petal {
+    position: absolute;
+    top: -30px;
+    width: 12px;
+    height: 18px;
+    background: #ff8de1;
+    border-radius: 100% 0 100% 0;
+    box-shadow: 0 0 10px #ff00c8;
+
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+</head>
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.classList.add("petal");
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    petal.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    document.querySelector(".scene").appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 10000);
+}
+
+// Create falling petals continuously
+
+setInterval(createPetal, 250);
+
+<body>
+
+    <div class="scene">
+
+        <h1>Sakura Tree</h1>
+        <p>A beautiful tree growing from code 🌸</p>
+
+        <svg viewBox="0 0 500 600" class="tree">
+
+            <!-- Tree Trunk -->
+            <path class="trunk"
+            d="M250 570
+            C220 480 230 400 250 320
+            C210 260 140 240 100 160
+            M250 320
+            C290 250 350 220 390 140
+            M240 400
+            C170 370 120 330 80 270
+            M260 360
+            C320 330 380 290 420 230
+            M250 320
+            C250 240 250 170 270 90"
+            />
+
+            <!-- Flowers -->
+            <g class="flowers">
+
+                <circle cx="100" cy="160" r="35"/>
+                <circle cx="140" cy="220" r="40"/>
+                <circle cx="390" cy="140" r="40"/>
+                <circle cx="350" cy="220" r="45"/>
+                <circle cx="80" cy="270" r="35"/>
+                <circle cx="420" cy="230" r="38"/>
+                <circle cx="270" cy="90" r="48"/>
+                <circle cx="200" cy="150" r="40"/>
+                <circle cx="310" cy="160" r="45"/>
+                <circle cx="250" cy="240" r="45"/>
+
+            </g>
+
+        </svg>
+
+        <div class="ground"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
